@@ -1,0 +1,274 @@
+/* Lou Grimal — feuille de style unique, sans police téléchargée ni script. */
+
+:root {
+  --fond: #ffffff;
+  --texte: #141414;
+  --discret: #6e6e6e;
+  --accent: #0e7c86;
+  --accent-fonce: #0a5c64;
+  --teinte: #e6f3f4;
+  --teinte-forte: #9fd3d8;
+  --trait: #e8e8e8;
+  --grille: rgba(0, 0, 0, 0.035);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #111111;
+    --texte: #ececec;
+    --discret: #9a9a9a;
+    --accent: #4fc3cf;
+    --accent-fonce: #8fdbe3;
+    --teinte: #0f2a2d;
+    --teinte-forte: #1d5a60;
+    --trait: #2a2a2a;
+    --grille: rgba(255, 255, 255, 0.04);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 4rem 1.5rem 3rem;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fond : quadrillage très léger, comme une feuille de dessin technique */
+html {
+  background-color: var(--fond);
+  background-image:
+    linear-gradient(var(--grille) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grille) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+body { background: transparent; }
+
+/* En-tête : cartouche de plan */
+header { margin-bottom: 3.5rem; }
+header nav { margin-top: 1.75rem; }
+
+/* Introduction de l'accueil, avec photo ronde à droite */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.intro p { flex: 1; margin: 0; }
+.portrait {
+  flex: none;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--fond);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+@media (max-width: 32rem) {
+  .intro { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .portrait { width: 7rem; height: 7rem; }
+}
+
+.nom {
+  margin: 0;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1.5px solid var(--texte);
+  background: var(--fond);
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.nom a { color: inherit; text-decoration: none; }
+
+.fonction {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--texte);
+  border-top: 0;
+  background: var(--teinte);
+  color: var(--accent-fonce);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-size: 0.95rem;
+}
+nav a {
+  color: var(--discret);
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover, nav a:focus-visible { color: var(--texte); }
+nav a[aria-current="page"] { color: var(--texte); border-bottom-color: var(--accent); }
+nav .langue { margin-left: auto; }
+
+/* Titres et texte */
+/* Titres de section précédés d'un trait arrondi bleu-vert, en dégradé */
+h2 {
+  margin: 3.25rem 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 0.3em;
+  margin-right: 0.55em;
+  vertical-align: 0.2em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, var(--accent), var(--teinte-forte));
+}
+
+h3 { margin: 1.75rem 0 0.3rem; font-size: 1rem; font-weight: 600; }
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--accent); }
+
+ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.6rem; }
+li::marker { color: var(--accent); }
+
+strong { font-weight: 600; }
+
+/* Listes datées (parcours, prix) */
+dl.dates {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.85rem 1.25rem;
+  margin: 0 0 1rem;
+}
+dl.dates dt {
+  color: var(--discret);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  padding-top: 0.2rem;
+}
+dl.dates dd { margin: 0; }
+@media (max-width: 32rem) {
+  body { padding-top: 2.5rem; }
+  dl.dates { grid-template-columns: 1fr; gap: 0; }
+  dl.dates dd { margin-bottom: 1rem; }
+}
+
+/* Publications */
+ol.biblio { list-style: none; padding: 0; margin: 0 0 1rem; }
+ol.biblio li {
+  margin-bottom: 1.1rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--trait);
+}
+.annee { color: var(--discret); font-family: var(--mono); font-size: 0.85em; }
+.note { color: var(--discret); font-size: 0.92rem; }
+
+/* Diagramme en barres (volume d'enseignement), sans image ni script */
+ol.barres { list-style: none; padding: 0; margin: 1.25rem 0 0.75rem; }
+ol.barres li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 6.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.4rem;
+}
+ol.barres .an { color: var(--discret); font-family: var(--mono); font-size: 0.8rem; }
+ol.barres .piste { display: flex; }
+ol.barres .barre {
+  display: block;
+  flex: none;
+  height: 0.75rem;
+  width: calc(var(--v) / var(--max, 210) * 100%);
+  min-width: 3px;
+}
+ol.barres .barre:last-child { border-radius: 0 0.4rem 0.4rem 0; }
+.utt { background: var(--teinte-forte); }
+.am { background: var(--accent); }
+.en-cours {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 4px, var(--teinte-forte) 4px 8px);
+}
+ol.barres .vide { color: var(--discret); font-size: 0.8rem; font-style: italic; }
+ol.barres .val { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.legende { color: var(--discret); font-size: 0.8rem; }
+.pastille {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: 0 0.35rem 0 0;
+  vertical-align: -0.05rem;
+  border-radius: 2px;
+}
+.pastille.am { margin-left: 1rem; }
+@media (max-width: 32rem) {
+  ol.barres li { grid-template-columns: 3.75rem 1fr 4.5rem; gap: 0.5rem; }
+  ol.barres .val .note { display: none; }
+}
+
+/* Variante par thématique : intitulé et valeur au-dessus de la barre */
+ol.barres.themes li {
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.8rem;
+}
+ol.barres.themes .an {
+  grid-column: 1; grid-row: 1;
+  color: var(--texte); font-family: var(--sans); font-size: 0.9rem;
+}
+ol.barres.themes .val { grid-column: 2; grid-row: 1; color: var(--discret); }
+ol.barres.themes .piste { grid-column: 1 / -1; grid-row: 2; }
+
+/* Onglets sans script : boutons radio + CSS */
+.onglets { margin-top: 1.25rem; }
+.onglets input { position: absolute; opacity: 0; pointer-events: none; }
+.onglets label {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  color: var(--discret);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.onglets label:hover { color: var(--texte); }
+.onglets input:checked + label {
+  border-color: var(--accent);
+  background: var(--teinte);
+  color: var(--accent-fonce);
+}
+.onglets input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panneau { display: none; }
+#vue-annees:checked ~ #panneau-annees,
+#vue-themes:checked ~ #panneau-themes { display: block; }
+
+/* Pied de page */
+footer {
+  margin-top: 4.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--trait);
+  color: var(--discret);
+  font-size: 0.8rem;
+}
